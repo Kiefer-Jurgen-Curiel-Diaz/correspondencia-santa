@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #fbf6ec;
+    color: #261a16;
+  }
+}
+
+.airmail-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #9e1b24 0px,
+    #9e1b24 12px,
+    #fffdf8 12px,
+    #fffdf8 20px,
+    #173d2e 20px,
+    #173d2e 32px,
+    #fffdf8 32px,
+    #fffdf8 40px
+  );
+}
+
+.postcard-stamp-edge {
+  padding: 14px;
+  background:
+    radial-gradient(circle at 8px 8px, #fbf6ec 4.2px, transparent 4.8px) 0 -8px / 16px 16px repeat-x,
+    radial-gradient(circle at 8px 8px, #fbf6ec 4.2px, transparent 4.8px) 0 calc(100% + 8px) / 16px 16px repeat-x,
+    radial-gradient(circle at 8px 8px, #fbf6ec 4.2px, transparent 4.8px) -8px 0 / 16px 16px repeat-y,
+    radial-gradient(circle at 8px 8px, #fbf6ec 4.2px, transparent 4.8px) calc(100% + 8px) 0 / 16px 16px repeat-y,
+    #fffdf8;
+  filter: drop-shadow(0 10px 20px rgba(38, 26, 22, 0.14));
+}
+
+.mini-stamp-edge {
+  padding: 5px;
+  background:
+    radial-gradient(circle at 4px 4px, #fffdf8 2px, transparent 2.4px) 0 -4px / 8px 8px repeat-x,
+    radial-gradient(circle at 4px 4px, #fffdf8 2px, transparent 2.4px) 0 calc(100% + 4px) / 8px 8px repeat-x,
+    radial-gradient(circle at 4px 4px, #fffdf8 2px, transparent 2.4px) -4px 0 / 8px 8px repeat-y,
+    radial-gradient(circle at 4px 4px, #fffdf8 2px, transparent 2.4px) calc(100% + 4px) 0 / 8px 8px repeat-y,
+    #9e1b24;
+}
