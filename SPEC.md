@@ -24,7 +24,8 @@ correspondencia-santa/
 ├── tailwind.config.ts
 ├── tsconfig.json
 ├── public/
-│   └── .gitkeep
+│   ├── .gitkeep
+│   └── christmas-bg.jpg
 └── src/
     ├── app/
     │   ├── api/
@@ -50,8 +51,10 @@ correspondencia-santa/
 ## 3. Interfaz de usuario (`src/app/page.tsx` y `src/components/`)
 
 ### 3.1 Estética y diseño responsivo
-- Paleta navideña cálida configurada en `tailwind.config.ts` (`christmas.cream`, `christmas.parchment`, `christmas.ink`, `christmas.red`, `christmas.pine`, `christmas.gold`, `christmas.border`).
-- Tipografía mediante `next/font/google` en `src/app/layout.tsx`: `Plus Jakarta Sans` (`--font-sans`) para controles y lectura general, `Lora` (`--font-serif`) para títulos y `Caveat` (`--font-handwriting`) para el mensaje manuscrito y firma de la postal.
+- Paleta navideña intensa y atractiva para niños configurada en `tailwind.config.ts`: verde árbol de Navidad (`christmas.pine` `#0B6E3D`, `christmas.pineDark` `#064427`), rojo vivo (`christmas.red` `#D91E2A`), dorado estrella (`christmas.gold` `#F2B705`), blanco nieve (`christmas.parchment` `#FFFFFF`) y tinta oscura legible (`christmas.ink` `#132A1E`).
+- Fondo de pantalla navideño ilustrado (`public/christmas-bg.jpg`) aplicado con `.christmas-wallpaper` en `globals.css` y `layout.tsx`, sobre el cual resaltan tarjetas blancas con borde dorado.
+- Tipografía mediante `next/font/google` en `src/app/layout.tsx`: `Plus Jakarta Sans` (`--font-sans`) para controles y lectura general, `Lora` (`--font-serif`) para títulos y el cuerpo legible de la postal, y `Caveat` (`--font-handwriting`) reservada para el nombre del destinatario y la firma de Santa.
+- Animaciones con **GSAP** y **`ScrollTrigger`** (`gsap.matchMedia()` respetando `prefers-reduced-motion: reduce`), microinteracciones táctiles en botones, chips y pestañas, y sección `"El viaje de tu carta al Polo Norte"` animada al hacer scroll.
 - Disposición en dos paneles (`grid-cols-1 lg:grid-cols-2`): apilados en pantallas móviles y lado a lado en escritorio.
 
 ### 3.2 Panel izquierdo — Formulario (`src/components/CartaForm.tsx`)
@@ -65,7 +68,7 @@ correspondencia-santa/
 
 ### 3.3 Panel derecho — Buzón navideño (`src/components/BuzonNavideno.tsx`)
 - Dos pestañas accesibles (`role="tablist"`):
-  1. **`"Postal de Santa"`:** muestra la postal generada para el envío actual con borde perforado tipo sello postal (`.postcard-stamp-edge`), cenefa postal `.airmail-border`, sello y matasellos del Polo Norte, destinatario y ciudad, cuerpo del mensaje en tipografía manuscrita (`Caveat`), fecha formateada y firma **`"Santa Claus, Polo Norte"`**. Antes de recibir una respuesta muestra un estado inicial de bienvenida.
+  1. **`"Postal de Santa"`:** muestra la postal generada para el envío actual con borde perforado tipo sello postal (`.postcard-stamp-edge`), cenefa postal `.airmail-border`, sello y matasellos animado del Polo Norte, destinatario y ciudad, cuerpo del mensaje en tipografía serif legible (`Lora`, `16px/17px`, interlineado `1.8`), fecha formateada y firma manuscrita **`"Santa Claus, Polo Norte"`**. Antes de recibir una respuesta muestra un estado inicial de bienvenida.
   2. **`"Cartas recientes (N)"`:** lista las cartas obtenidas desde `GET /api/cartas`, mostrando remitente, ciudad, fecha (`createdAt`), vista previa de la respuesta de Santa y un botón **`"Ver postal →"`** para abrir esa postal en la primera pestaña.
 - **Estado de carga:** mientras `POST /api/carta` está en curso, muestra el indicador **`"Los elfos están entregando tu carta..."`**.
 

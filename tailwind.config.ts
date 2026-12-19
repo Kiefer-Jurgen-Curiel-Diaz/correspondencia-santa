@@ -9,17 +9,18 @@ const config: Config = {
     extend: {
       colors: {
         christmas: {
-          cream: "#FBF6EC",
-          parchment: "#FFFDF8",
-          ink: "#261A16",
-          muted: "#5E4942",
-          red: "#9E1B24",
-          redHover: "#81151D",
-          pine: "#173D2E",
-          pineLight: "#235340",
-          gold: "#B8862D",
-          goldSoft: "#F3E6C8",
-          border: "#E5D7BE",
+          cream: "#F2FAF5",
+          parchment: "#FFFFFF",
+          ink: "#132A1E",
+          muted: "#3E5C4B",
+          red: "#D91E2A",
+          redHover: "#B51620",
+          pine: "#0B6E3D",
+          pineLight: "#128A4E",
+          pineDark: "#064427",
+          gold: "#F2B705",
+          goldSoft: "#FFF2B8",
+          border: "#CBE4D5",
         },
       },
       fontFamily: {
@@ -28,7 +29,7 @@ const config: Config = {
         handwriting: ["var(--font-handwriting)", "cursive"],
       },
       boxShadow: {
-        postcard: "0 14px 36px -12px rgba(38, 26, 22, 0.16)",
+        postcard: "0 18px 42px -12px rgba(4, 34, 18, 0.35)",
       },
     },
   },

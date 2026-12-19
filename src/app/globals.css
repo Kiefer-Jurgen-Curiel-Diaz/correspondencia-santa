@@ -4,20 +4,38 @@
 
 @layer base {
   body {
-    background-color: #fbf6ec;
-    color: #261a16;
+    background-color: #064427;
+    color: #132a1e;
+  }
+}
+
+.christmas-wallpaper {
+  background-color: #064427;
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(242, 183, 5, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 82% 20%, rgba(217, 30, 42, 0.18) 0%, transparent 38%),
+    linear-gradient(180deg, rgba(6, 68, 39, 0.56) 0%, rgba(11, 110, 61, 0.5) 55%, rgba(6, 68, 39, 0.72) 100%),
+    url("/christmas-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 1024px) {
+  .christmas-wallpaper {
+    background-attachment: fixed;
   }
 }
 
 .airmail-border {
   background-image: repeating-linear-gradient(
     -45deg,
-    #9e1b24 0px,
-    #9e1b24 12px,
+    #d91e2a 0px,
+    #d91e2a 12px,
     #fffdf8 12px,
     #fffdf8 20px,
-    #173d2e 20px,
-    #173d2e 32px,
+    #0b6e3d 20px,
+    #0b6e3d 32px,
     #fffdf8 32px,
     #fffdf8 40px
   );
@@ -26,12 +44,12 @@
 .postcard-stamp-edge {
   padding: 14px;
   background:
-    radial-gradient(circle at 8px 8px, #fbf6ec 4.2px, transparent 4.8px) 0 -8px / 16px 16px repeat-x,
-    radial-gradient(circle at 8px 8px, #fbf6ec 4.2px, transparent 4.8px) 0 calc(100% + 8px) / 16px 16px repeat-x,
-    radial-gradient(circle at 8px 8px, #fbf6ec 4.2px, transparent 4.8px) -8px 0 / 16px 16px repeat-y,
-    radial-gradient(circle at 8px 8px, #fbf6ec 4.2px, transparent 4.8px) calc(100% + 8px) 0 / 16px 16px repeat-y,
+    radial-gradient(circle at 8px 8px, #ffffff 4.2px, transparent 4.8px) 0 -8px / 16px 16px repeat-x,
+    radial-gradient(circle at 8px 8px, #ffffff 4.2px, transparent 4.8px) 0 calc(100% + 8px) / 16px 16px repeat-x,
+    radial-gradient(circle at 8px 8px, #ffffff 4.2px, transparent 4.8px) -8px 0 / 16px 16px repeat-y,
+    radial-gradient(circle at 8px 8px, #ffffff 4.2px, transparent 4.8px) calc(100% + 8px) 0 / 16px 16px repeat-y,
     #fffdf8;
-  filter: drop-shadow(0 10px 20px rgba(38, 26, 22, 0.14));
+  filter: drop-shadow(0 12px 24px rgba(6, 68, 39, 0.16));
 }
 
 .mini-stamp-edge {
@@ -41,5 +59,35 @@
     radial-gradient(circle at 4px 4px, #fffdf8 2px, transparent 2.4px) 0 calc(100% + 4px) / 8px 8px repeat-x,
     radial-gradient(circle at 4px 4px, #fffdf8 2px, transparent 2.4px) -4px 0 / 8px 8px repeat-y,
     radial-gradient(circle at 4px 4px, #fffdf8 2px, transparent 2.4px) calc(100% + 4px) 0 / 8px 8px repeat-y,
-    #9e1b24;
+    #d91e2a;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover:not(:disabled)::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shimmer::after {
+    display: none;
+  }
 }

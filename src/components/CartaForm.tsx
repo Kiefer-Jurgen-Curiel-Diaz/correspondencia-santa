@@ -60,8 +60,9 @@ export function CartaForm({
 
   return (
     <section
+      data-gsap="panel-form"
       aria-labelledby="titulo-formulario"
-      className="rounded-2xl border border-christmas-border bg-christmas-parchment p-5 shadow-postcard sm:p-7"
+      className="rounded-2xl border-2 border-christmas-gold/70 bg-white/95 p-5 shadow-postcard backdrop-blur-sm sm:p-7"
     >
       <div className="mb-5 flex items-start justify-between gap-3 border-b border-christmas-border/80 pb-4">
         <div>
@@ -100,7 +101,7 @@ export function CartaForm({
               value={nombre}
               disabled={enviando}
               onChange={(e) => onChangeNombre(e.target.value)}
-              className="w-full rounded-xl border border-christmas-border bg-white px-3.5 py-2.5 text-base text-christmas-ink placeholder:text-christmas-muted/60 focus:border-christmas-pine focus:outline-none focus:ring-2 focus:ring-christmas-pine/20 disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-xl border border-christmas-border bg-white px-3.5 py-2.5 text-base text-christmas-ink placeholder:text-christmas-muted/60 transition duration-200 focus:border-christmas-pine focus:outline-none focus:shadow-[0_0_0_4px_rgba(23,61,46,0.12)] disabled:cursor-not-allowed disabled:opacity-60"
             />
           </div>
 
@@ -122,7 +123,7 @@ export function CartaForm({
               value={ciudad}
               disabled={enviando}
               onChange={(e) => onChangeCiudad(e.target.value)}
-              className="w-full rounded-xl border border-christmas-border bg-white px-3.5 py-2.5 text-base text-christmas-ink placeholder:text-christmas-muted/60 focus:border-christmas-pine focus:outline-none focus:ring-2 focus:ring-christmas-pine/20 disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-xl border border-christmas-border bg-white px-3.5 py-2.5 text-base text-christmas-ink placeholder:text-christmas-muted/60 transition duration-200 focus:border-christmas-pine focus:outline-none focus:shadow-[0_0_0_4px_rgba(23,61,46,0.12)] disabled:cursor-not-allowed disabled:opacity-60"
             />
           </div>
         </div>
@@ -132,17 +133,31 @@ export function CartaForm({
             Sugerencias rápidas
           </p>
           <div className="flex flex-wrap gap-2">
-            {SUGERENCIAS_RAPIDAS.map((sugerencia) => (
-              <button
-                key={sugerencia.etiqueta}
-                type="button"
-                disabled={enviando}
-                onClick={() => onChangeCarta(sugerencia.texto)}
-                className="rounded-full border border-christmas-border bg-christmas-cream px-3 py-1.5 text-xs font-medium text-christmas-ink transition hover:border-christmas-gold hover:bg-christmas-goldSoft focus:outline-none focus:ring-2 focus:ring-christmas-gold/40 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                + {sugerencia.etiqueta}
-              </button>
-            ))}
+            {SUGERENCIAS_RAPIDAS.map((sugerencia) => {
+              const activa = carta.trim() === sugerencia.texto;
+              return (
+                <button
+                  key={sugerencia.etiqueta}
+                  type="button"
+                  disabled={enviando}
+                  aria-pressed={activa}
+                  onClick={() => onChangeCarta(sugerencia.texto)}
+                  className={`group inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-95 focus:outline-none focus:ring-2 focus:ring-christmas-gold/50 disabled:cursor-not-allowed disabled:opacity-50 ${
+                    activa
+                      ? "border-christmas-gold bg-christmas-goldSoft text-christmas-ink shadow-sm"
+                      : "border-christmas-border bg-christmas-cream text-christmas-ink hover:border-christmas-gold hover:bg-christmas-goldSoft/80"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform duration-200 group-hover:rotate-90"
+                  >
+                    +
+                  </span>
+                  <span>{sugerencia.etiqueta}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -155,8 +170,8 @@ export function CartaForm({
               Tu carta para Santa
             </label>
             <span
-              className={`text-xs font-medium tabular-nums ${
-                cercaDelLimite ? "text-christmas-red" : "text-christmas-muted"
+              className={`text-xs font-medium tabular-nums transition-colors ${
+                cercaDelLimite ? "text-christmas-red font-semibold" : "text-christmas-muted"
               }`}
             >
               {longitudCarta}/{MAX_CARTA}
@@ -172,7 +187,7 @@ export function CartaForm({
             value={carta}
             disabled={enviando}
             onChange={(e) => onChangeCarta(e.target.value)}
-            className="w-full resize-y rounded-xl border border-christmas-border bg-white px-3.5 py-3 text-base leading-relaxed text-christmas-ink placeholder:text-christmas-muted/60 focus:border-christmas-pine focus:outline-none focus:ring-2 focus:ring-christmas-pine/20 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full resize-y rounded-xl border border-christmas-border bg-white px-3.5 py-3 text-base leading-relaxed text-christmas-ink placeholder:text-christmas-muted/60 transition duration-200 focus:border-christmas-pine focus:outline-none focus:shadow-[0_0_0_4px_rgba(23,61,46,0.12)] disabled:cursor-not-allowed disabled:opacity-60"
           />
         </div>
 
@@ -188,10 +203,17 @@ export function CartaForm({
         <button
           type="submit"
           disabled={enviando}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-christmas-red px-5 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-christmas-redHover focus:outline-none focus:ring-2 focus:ring-christmas-red focus:ring-offset-2 focus:ring-offset-christmas-parchment disabled:cursor-not-allowed disabled:opacity-70"
+          className="btn-shimmer group inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-xl bg-christmas-red px-5 py-3.5 text-base font-semibold text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-christmas-redHover hover:shadow-md active:translate-y-0 active:scale-[0.985] focus:outline-none focus:ring-2 focus:ring-christmas-red focus:ring-offset-2 focus:ring-offset-christmas-parchment disabled:cursor-not-allowed disabled:opacity-70"
         >
-          <span aria-hidden="true">🛷</span>
-          {enviando ? "Enviando al Polo Norte..." : "Enviar carta al Polo Norte"}
+          <span
+            aria-hidden="true"
+            className="inline-block transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-1"
+          >
+            🛷
+          </span>
+          <span>
+            {enviando ? "Enviando al Polo Norte..." : "Enviar carta al Polo Norte"}
+          </span>
         </button>
       </form>
     </section>

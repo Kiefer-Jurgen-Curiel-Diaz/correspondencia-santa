@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
 import type { CartaReciente } from "@/lib/types";
 
 export type BuzonTab = "postal" | "recientes";
@@ -36,10 +38,90 @@ export function BuzonNavideno({
   postalActual,
   cartasRecientes,
 }: BuzonNavidenoProps) {
+  const postalRef = useRef<HTMLElement | null>(null);
+  const matasellosRef = useRef<HTMLDivElement | null>(null);
+  const listaRef = useRef<HTMLUListElement | null>(null);
+
+  // Animación de llegada de la postal y sellado del matasellos con GSAP
+  useEffect(() => {
+    if (enviando || tabActiva !== "postal" || !postalActual || !postalRef.current) {
+      return;
+    }
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const tl = gsap.timeline();
+      tl.fromTo(
+        postalRef.current,
+        { opacity: 0, y: 20, scale: 0.98 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.55,
+          ease: "power3.out",
+          clearProps: "transform",
+        }
+      );
+
+      if (matasellosRef.current) {
+        tl.fromTo(
+          matasellosRef.current,
+          { opacity: 0, scale: 1.45, rotation: -18 },
+          {
+            opacity: 1,
+            scale: 1,
+            rotation: -6,
+            duration: 0.42,
+            ease: "back.out(1.7)",
+          },
+          "-=0.25"
+        );
+      }
+    });
+
+    return () => mm.revert();
+  }, [enviando, tabActiva, postalActual]);
+
+  // Animación escalonada al mostrar la lista de cartas recientes
+  useEffect(() => {
+    if (
+      enviando ||
+      tabActiva !== "recientes" ||
+      cargandoRecientes ||
+      !listaRef.current ||
+      cartasRecientes.length === 0
+    ) {
+      return;
+    }
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const items = listaRef.current?.querySelectorAll("[data-gsap='recent-card']");
+      if (!items || items.length === 0) return;
+
+      gsap.fromTo(
+        items,
+        { opacity: 0, y: 14 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.4,
+          stagger: 0.055,
+          ease: "power2.out",
+          clearProps: "transform",
+        }
+      );
+    });
+
+    return () => mm.revert();
+  }, [enviando, tabActiva, cargandoRecientes, cartasRecientes.length]);
+
   return (
     <section
+      data-gsap="panel-buzon"
       aria-labelledby="titulo-buzon"
-      className="flex flex-col rounded-2xl border border-christmas-border bg-christmas-parchment p-5 shadow-postcard sm:p-7"
+      className="flex flex-col rounded-2xl border-2 border-christmas-gold/70 bg-white/95 p-5 shadow-postcard backdrop-blur-sm sm:p-7"
     >
       <div className="mb-5 flex flex-col gap-3 border-b border-christmas-border/80 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -57,7 +139,7 @@ export function BuzonNavideno({
         <div
           role="tablist"
           aria-label="Vistas del buzón navideño"
-          className="grid grid-cols-2 rounded-xl border border-christmas-border bg-christmas-cream p-1"
+          className="grid grid-cols-2 gap-1 rounded-xl border border-christmas-border bg-christmas-cream p-1"
         >
           <button
             type="button"
@@ -66,10 +148,11 @@ export function BuzonNavideno({
             aria-selected={tabActiva === "postal"}
             aria-controls="panel-postal"
             onClick={() => onChangeTab("postal")}
-            className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${tabActiva === "postal"
+            className={`min-h-[40px] rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-200 active:scale-[0.97] focus:outline-none focus:ring-2 focus:ring-christmas-pine/40 ${
+              tabActiva === "postal"
                 ? "bg-christmas-pine text-white shadow-sm"
-                : "text-christmas-ink hover:bg-white/70"
-              }`}
+                : "text-christmas-ink hover:bg-white/80"
+            }`}
           >
             Postal de Santa
           </button>
@@ -80,10 +163,11 @@ export function BuzonNavideno({
             aria-selected={tabActiva === "recientes"}
             aria-controls="panel-recientes"
             onClick={() => onChangeTab("recientes")}
-            className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${tabActiva === "recientes"
+            className={`min-h-[40px] rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-200 active:scale-[0.97] focus:outline-none focus:ring-2 focus:ring-christmas-pine/40 ${
+              tabActiva === "recientes"
                 ? "bg-christmas-pine text-white shadow-sm"
-                : "text-christmas-ink hover:bg-white/70"
-              }`}
+                : "text-christmas-ink hover:bg-white/80"
+            }`}
           >
             Cartas recientes ({cartasRecientes.length})
           </button>
@@ -114,35 +198,39 @@ export function BuzonNavideno({
           className="flex-1"
         >
           {postalActual ? (
-            <article className="postcard-stamp-edge">
+            <article ref={postalRef} className="postcard-stamp-edge">
               <div className="overflow-hidden border-2 border-dashed border-christmas-border bg-[#FFFDF8]">
                 <div className="airmail-border h-2 w-full" aria-hidden="true" />
-                <div className="p-5 sm:p-6">
+                <div className="p-5 sm:p-7">
                   <div className="flex flex-wrap items-start justify-between gap-4 border-b border-christmas-border/80 pb-4">
                     <div>
                       <p className="text-xs font-bold uppercase tracking-widest text-christmas-red">
                         Oficina Postal del Polo Norte
                       </p>
-                      <p className="mt-1 text-sm text-christmas-muted">
+                      <p className="mt-1.5 text-sm text-christmas-muted">
                         Para:{" "}
-                        <span className="font-handwriting text-xl font-bold text-christmas-ink">
+                        <span className="font-handwriting text-2xl font-bold text-christmas-ink">
                           {postalActual.nombre}
                         </span>{" "}
-                        · <span className="font-medium text-christmas-ink">{postalActual.ciudad}</span>
+                        ·{" "}
+                        <span className="font-semibold text-christmas-ink">
+                          {postalActual.ciudad}
+                        </span>
                       </p>
                     </div>
 
                     <div className="flex items-center gap-3">
                       <div
+                        ref={matasellosRef}
                         aria-hidden="true"
-                        className="hidden sm:flex h-14 w-14 -rotate-6 flex-col items-center justify-center rounded-full border-2 border-christmas-pine/45 text-center text-[9px] font-bold uppercase tracking-wider text-christmas-pine/75"
+                        className="hidden sm:flex h-14 w-14 -rotate-6 flex-col items-center justify-center rounded-full border-2 border-christmas-pine/50 text-center text-[9px] font-bold uppercase tracking-wider text-christmas-pine/80"
                       >
                         <span>Correo</span>
                         <span>Aéreo</span>
                         <span>Polar</span>
                       </div>
 
-                      <div className="mini-stamp-edge">
+                      <div className="mini-stamp-edge transition-transform duration-300 hover:rotate-2">
                         <div className="flex h-14 w-14 flex-col items-center justify-center bg-christmas-cream text-center">
                           <span className="text-lg leading-none" aria-hidden="true">
                             🎄
@@ -155,22 +243,28 @@ export function BuzonNavideno({
                     </div>
                   </div>
 
-                  <div className="mt-5 space-y-3.5 font-handwriting text-[22px] leading-snug text-christmas-ink sm:text-2xl">
-                    {postalActual.respuesta.split("\n\n").map((parrafo, idx) => (
-                      <p key={idx}>{parrafo}</p>
-                    ))}
+                  {/* Cuerpo en tipografía serif de alto contraste y espaciado cómodo para lectura rápida */}
+                  <div className="mt-5 space-y-4 font-serif text-[16px] leading-[1.8] tracking-[0.005em] text-christmas-ink sm:text-[17px]">
+                    {postalActual.respuesta
+                      .split(/\n{2,}/)
+                      .filter((p) => p.trim().length > 0)
+                      .map((parrafo, idx) => (
+                        <p key={idx} className="whitespace-pre-line">
+                          {parrafo}
+                        </p>
+                      ))}
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-end justify-between gap-3 border-t border-christmas-border/80 pt-4">
+                  <div className="mt-7 flex flex-wrap items-end justify-between gap-3 border-t border-christmas-border/80 pt-4">
                     <div>
-                      <p className="font-handwriting text-2xl font-bold text-christmas-red sm:text-3xl">
+                      <p className="font-handwriting text-3xl font-bold text-christmas-red sm:text-[32px]">
                         Santa Claus, Polo Norte
                       </p>
                       <p className="text-xs text-christmas-muted">
                         Taller de Navidad · Matasellos oficial
                       </p>
                     </div>
-                    <span className="text-xs text-christmas-muted">
+                    <span className="text-xs font-medium text-christmas-muted">
                       {formatearFecha(postalActual.createdAt)}
                     </span>
                   </div>
@@ -228,15 +322,16 @@ export function BuzonNavideno({
               </p>
             </div>
           ) : (
-            <ul className="max-h-[470px] space-y-3 overflow-y-auto pr-1">
+            <ul ref={listaRef} className="max-h-[470px] space-y-3 overflow-y-auto pr-1">
               {cartasRecientes.map((item) => (
                 <li
                   key={item.id}
-                  className="rounded-xl border border-christmas-border bg-white p-4 shadow-sm transition hover:border-christmas-gold"
+                  data-gsap="recent-card"
+                  className="rounded-xl border border-christmas-border bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-christmas-gold hover:shadow-md"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-christmas-red/10 text-sm">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-christmas-red/10 text-sm">
                         🎅
                       </span>
                       <div>
@@ -251,7 +346,7 @@ export function BuzonNavideno({
                     </span>
                   </div>
 
-                  <p className="mt-3 line-clamp-3 rounded-lg bg-christmas-cream/80 px-3 py-2 font-serif text-sm text-christmas-ink">
+                  <p className="mt-3 line-clamp-3 rounded-lg bg-christmas-cream/85 px-3.5 py-2.5 font-serif text-sm leading-relaxed text-[#221612]">
                     {item.respuesta}
                   </p>
 
@@ -259,9 +354,15 @@ export function BuzonNavideno({
                     <button
                       type="button"
                       onClick={() => onSelectPostal(item)}
-                      className="text-xs font-semibold text-christmas-red hover:underline focus:outline-none focus:underline"
+                      className="group inline-flex min-h-[34px] items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-christmas-red transition-colors duration-200 hover:bg-christmas-red/10 active:scale-95 focus:outline-none focus:ring-2 focus:ring-christmas-red/40"
                     >
-                      Ver postal →
+                      <span>Ver postal</span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                      >
+                        →
+                      </span>
                     </button>
                   </div>
                 </li>

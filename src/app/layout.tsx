@@ -37,7 +37,7 @@ export default function RootLayout({
       lang="es"
       className={`${plusJakarta.variable} ${lora.variable} ${caveat.variable}`}
     >
-      <body className="min-h-screen font-sans antialiased bg-[radial-gradient(circle_at_top,_#fffaf0_0%,_#fbf6ec_55%,_#f3e9d6_100%)] text-christmas-ink selection:bg-christmas-goldSoft selection:text-christmas-ink">
+      <body className="min-h-screen font-sans antialiased christmas-wallpaper text-christmas-ink selection:bg-christmas-goldSoft selection:text-christmas-ink">
         {children}
       </body>
     </html>
